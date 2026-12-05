@@ -999,11 +999,11 @@ const TF_PK = 'pk_tf_CfiEXLDCqA7TN9j';
 const TF_SK = 'sk_tf_dIXdlWHe4KYaOZ494jO6';
 const TF_AUTH = 'Basic ' + btoa(TF_PK + ':' + TF_SK);
 const TF_ENDPOINTS = [
+  'https://integracao.tecnofit.com.br/v1/products',
   'https://api.tecnofit.com.br/v1/products',
   'https://api.tecnofit.com.br/products',
   'https://api.tecnofit.com.br/v2/products',
-  'https://api.tecnofit.com.br/v1/stock',
-  'https://app.tecnofit.com.br/api/products'
+  'https://api.tecnofit.com.br/v1/stock'
 ];
 let produtosData = [];
 let prodEndpointOk = localStorage.getItem('tf_endpoint') || '';
