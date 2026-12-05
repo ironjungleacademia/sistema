@@ -192,6 +192,36 @@ textarea{resize:vertical;min-height:70px}
 .pending-filter{display:flex;align-items:center;gap:6px;margin-top:6px}
 .pending-filter label{font-size:12px;color:var(--text-muted);cursor:pointer;user-select:none}
 .pending-cb{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+/* PRODUTOS */
+.produtos-panel{padding:22px;overflow-y:auto;height:calc(100vh - 100px);background:var(--bg)}
+.produtos-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.produtos-toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.produtos-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--text)}
+.produtos-sync-info{font-size:11px;color:var(--text-muted);margin-left:4px}
+.search-prod{width:220px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;padding:7px 11px;outline:none;transition:border-color .15s}
+.search-prod:focus{border-color:var(--accent)}
+.prod-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.prod-table{width:100%;border-collapse:collapse}
+.prod-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;padding:11px 14px;border-bottom:1px solid var(--border);text-align:left;background:var(--surface)}
+.prod-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(42,48,64,0.5);vertical-align:middle}
+.prod-table tr:last-child td{border-bottom:none}
+.prod-table tr:hover td{background:rgba(255,255,255,0.02)}
+.prod-name{font-weight:500;color:var(--text)}
+.prod-cat{font-size:11px;color:var(--text-muted);margin-top:2px}
+.estoque-badge{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block}
+.estoque-ok{background:rgba(74,232,176,0.12);color:var(--accent2);border:1px solid rgba(74,232,176,0.3)}
+.estoque-low{background:rgba(232,193,74,0.12);color:var(--accent);border:1px solid rgba(232,193,74,0.3)}
+.estoque-zero{background:rgba(232,74,74,0.12);color:var(--danger);border:1px solid rgba(232,74,74,0.3)}
+.prod-preco{color:var(--text-muted);font-size:12px}
+.prod-error-box{background:var(--surface);border:1px solid var(--danger);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.prod-error-box h4{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--danger);margin-bottom:8px}
+.prod-error-box p{font-size:12px;color:var(--text-muted);line-height:1.6}
+.prod-config-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.prod-config-box h4{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.prod-config-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prod-config-input{flex:1;min-width:200px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:12px;padding:7px 10px;outline:none;transition:border-color .15s}
+.prod-config-input:focus{border-color:var(--accent)}
+.prod-kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -222,6 +252,7 @@ textarea{resize:vertical;min-height:70px}
   <button class="tab active" id="tab-alunos" onclick="switchTab('alunos')">📋 Anamnese</button>
   <button class="tab" id="tab-recados" onclick="switchTab('recados')">💬 Recados <span class="tab-badge" id="badge-recados" style="display:none">0</span></button>
   <button class="tab" id="tab-links" onclick="switchTab('links')">🔗 Links <span class="tab-badge" id="badge-links" style="display:none">0</span></button>
+  <button class="tab" id="tab-produtos" onclick="switchTab('produtos')">📦 Produtos</button>
   <button class="tab" id="tab-dash" onclick="switchTab('dash')">📊 Dashboard</button>
 </div>
 
@@ -313,6 +344,30 @@ textarea{resize:vertical;min-height:70px}
       <button class="btn btn-primary" onclick="gerarLink()" id="btnGerarLink">🔗 Gerar Link</button>
     </div>
     <div id="linksList"></div>
+  </div>
+</div>
+
+<!-- PRODUTOS PANEL -->
+<div id="panel-produtos" style="display:none">
+  <div class="produtos-panel">
+    <div class="produtos-toolbar">
+      <div class="produtos-toolbar-left">
+        <div class="produtos-title">📦 Produtos em Estoque <span class="produtos-sync-info" id="prodSyncInfo"></span></div>
+        <input class="search-prod" type="text" id="searchProd" placeholder="Buscar produto..." oninput="filtrarProdutos()">
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnSyncProd" onclick="syncProdutos()">🔄 Sincronizar</button>
+    </div>
+    <div id="prodKpiRow" class="prod-kpi-row" style="display:none"></div>
+    <div id="prodConfigBox" class="prod-config-box" style="display:none">
+      <h4>⚙ Configurar Endpoint da API Tecnofit</h4>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Informe a URL correta da API de produtos. Consulte o suporte da Tecnofit ou verifique em <strong>Configurações → Integrações → API</strong>.</p>
+      <div class="prod-config-row">
+        <input class="prod-config-input" type="text" id="prodEndpointInput" placeholder="https://api.tecnofit.com.br/v1/products">
+        <button class="btn btn-secondary btn-sm" onclick="salvarEndpointProd()">Salvar e testar</button>
+      </div>
+    </div>
+    <div id="prodErrorBox" style="display:none"></div>
+    <div id="prodTableWrap"></div>
   </div>
 </div>
 
@@ -642,7 +697,7 @@ async function deleteStudent(id){
   toast('Aluno excluído.','var(--danger)');
 }
 function switchTab(tab){
-  ['alunos','recados','links','dash'].forEach(t=>{
+  ['alunos','recados','links','produtos','dash'].forEach(t=>{
     const p=document.getElementById('panel-'+t),tb=document.getElementById('tab-'+t);
     if(p)p.style.display=t===tab?(t==='alunos'?'flex':'block'):'none';
     if(tb)tb.classList.toggle('active',t===tab);
@@ -650,6 +705,7 @@ function switchTab(tab){
   document.getElementById('btnNovoAluno').style.display=tab==='alunos'?'':'none';
   if(tab==='recados')renderRecados();
   if(tab==='links')renderLinks();
+  if(tab==='produtos')renderProdutos();
   if(tab==='dash')renderDash();
 }
 // RECADOS
@@ -936,6 +992,217 @@ function renderDash(){
           </div>`).join(''):'<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px">Sem dados</div>'}
       </div>
     </div>`;
+}
+
+// ── PRODUTOS ──
+const TF_PK = 'pk_tf_CfiEXLDCqA7TN9j';
+const TF_SK = 'sk_tf_dIXdlWHe4KYaOZ494jO6';
+const TF_AUTH = 'Basic ' + btoa(TF_PK + ':' + TF_SK);
+const TF_ENDPOINTS = [
+  'https://api.tecnofit.com.br/v1/products',
+  'https://api.tecnofit.com.br/products',
+  'https://api.tecnofit.com.br/v2/products',
+  'https://api.tecnofit.com.br/v1/stock',
+  'https://app.tecnofit.com.br/api/products'
+];
+let produtosData = [];
+let prodEndpointOk = localStorage.getItem('tf_endpoint') || '';
+let prodUltimaSinc = localStorage.getItem('tf_sinc') || '';
+
+async function fetchTecnofit(url){
+  try{
+    const r = await fetch(url, {
+      headers: {
+        'Authorization': TF_AUTH,
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      }
+    });
+    if(!r.ok) return {_erro: true, status: r.status, msg: await r.text()};
+    return await r.json();
+  } catch(e){
+    return {_erro: true, msg: e.message};
+  }
+}
+
+async function syncProdutos(){
+  const btn = document.getElementById('btnSyncProd');
+  btn.disabled = true; btn.textContent = '⏳ Sincronizando...';
+  document.getElementById('prodErrorBox').style.display='none';
+  document.getElementById('prodTableWrap').innerHTML='<div class="loading"><div class="spinner"></div>Buscando produtos na Tecnofit...</div>';
+
+  // Se já tem endpoint salvo, usa ele
+  let endpoint = prodEndpointOk || document.getElementById('prodEndpointInput')?.value?.trim() || '';
+  let resultado = null;
+
+  if(endpoint){
+    resultado = await fetchTecnofit(endpoint);
+    if(resultado && !resultado._erro){
+      await processarProdutos(resultado, endpoint);
+      btn.disabled=false; btn.textContent='🔄 Sincronizar';
+      return;
+    }
+  }
+
+  // Tenta endpoints automaticamente
+  for(const ep of TF_ENDPOINTS){
+    document.getElementById('prodTableWrap').innerHTML=`<div class="loading"><div class="spinner"></div>Tentando: ${ep}</div>`;
+    resultado = await fetchTecnofit(ep);
+    if(resultado && !resultado._erro){
+      await processarProdutos(resultado, ep);
+      btn.disabled=false; btn.textContent='🔄 Sincronizar';
+      return;
+    }
+  }
+
+  // Nenhum endpoint funcionou
+  btn.disabled=false; btn.textContent='🔄 Sincronizar';
+  mostrarErroProd(resultado);
+}
+
+async function processarProdutos(data, endpoint){
+  prodEndpointOk = endpoint;
+  localStorage.setItem('tf_endpoint', endpoint);
+  prodUltimaSinc = new Date().toLocaleString('pt-BR');
+  localStorage.setItem('tf_sinc', prodUltimaSinc);
+  localStorage.setItem('tf_produtos', JSON.stringify(data));
+
+  // Normaliza o array de produtos (Tecnofit pode retornar {data:[...]}, {items:[...]}, ou direto o array)
+  let arr = Array.isArray(data) ? data :
+            data.data && Array.isArray(data.data) ? data.data :
+            data.items && Array.isArray(data.items) ? data.items :
+            data.products && Array.isArray(data.products) ? data.products :
+            data.results && Array.isArray(data.results) ? data.results : [];
+
+  produtosData = arr;
+  document.getElementById('prodConfigBox').style.display='none';
+  document.getElementById('prodErrorBox').style.display='none';
+  document.getElementById('prodSyncInfo').textContent = '• Sincronizado ' + prodUltimaSinc;
+  renderTabelaProdutos(arr);
+  toast('✓ Produtos sincronizados! ('+arr.length+')','var(--accent2)');
+}
+
+function mostrarErroProd(res){
+  const isCors = res && res.msg && (res.msg.includes('Failed to fetch') || res.msg.includes('NetworkError') || res.msg.includes('CORS'));
+  const errBox = document.getElementById('prodErrorBox');
+  errBox.style.display='block';
+  errBox.innerHTML=`<div class="prod-error-box">
+    <h4>❌ ${isCors?'Bloqueio de CORS':'Erro ao conectar à API Tecnofit'}</h4>
+    <p>${isCors
+      ? 'A API da Tecnofit está bloqueando requisições diretas do navegador (CORS). Isso é comum em APIs que não foram configuradas para acesso externo.<br><br><strong>Soluções:</strong><br>1️⃣ Peça ao suporte da Tecnofit a URL correta da API pública<br>2️⃣ Verifique em <strong>Configurações → Integrações → API</strong> no painel Tecnofit<br>3️⃣ Me mande a URL correta que eu adiciono ao sistema'
+      : `Erro ${res?.status||'desconhecido'}: ${res?.msg||'Não foi possível conectar'}.<br><br>Verifique a URL da API em <strong>Configurações → Integrações</strong> no painel da Tecnofit.`}
+    </p>
+  </div>`;
+  document.getElementById('prodConfigBox').style.display='block';
+  document.getElementById('prodTableWrap').innerHTML='';
+
+  // Carrega cache se tiver
+  const cache = localStorage.getItem('tf_produtos');
+  if(cache){
+    try{
+      const arr = JSON.parse(cache);
+      if(Array.isArray(arr)&&arr.length){
+        document.getElementById('prodTableWrap').innerHTML=`<div style="font-size:12px;color:var(--accent);margin-bottom:10px">⚠ Exibindo dados do cache (${localStorage.getItem('tf_sinc')||'?'})</div>`;
+        produtosData=arr; renderTabelaProdutos(arr,true);
+      }
+    }catch(e){}
+  }
+}
+
+function renderProdutos(){
+  // Carrega cache imediatamente
+  const cache = localStorage.getItem('tf_produtos');
+  const ep = localStorage.getItem('tf_endpoint')||'';
+  if(cache){
+    try{
+      const arr=JSON.parse(cache);
+      if(Array.isArray(arr)&&arr.length){
+        produtosData=arr;
+        document.getElementById('prodSyncInfo').textContent='• Cache: '+(localStorage.getItem('tf_sinc')||'');
+        renderTabelaProdutos(arr);
+        return;
+      }
+    }catch(e){}
+  }
+  // Sem cache: sincroniza automaticamente
+  syncProdutos();
+}
+
+function salvarEndpointProd(){
+  const v=document.getElementById('prodEndpointInput').value.trim();
+  if(!v){toast('⚠ Informe a URL!','var(--danger)');return;}
+  prodEndpointOk=v;
+  syncProdutos();
+}
+
+function filtrarProdutos(){
+  if(!produtosData.length)return;
+  const q=document.getElementById('searchProd').value.toLowerCase();
+  const filtrados=produtosData.filter(p=>{
+    const nome=(p.name||p.nome||p.descricao||p.description||'').toLowerCase();
+    const cat=(p.category||p.categoria||p.grupo||'').toLowerCase();
+    return nome.includes(q)||cat.includes(q);
+  });
+  renderTabelaProdutos(filtrados,false,true);
+}
+
+function renderTabelaProdutos(arr, fromCache=false, fromFilter=false){
+  const wrap=document.getElementById('prodTableWrap');
+  const kpiRow=document.getElementById('prodKpiRow');
+
+  if(!fromFilter){
+    // KPIs
+    const total=arr.length;
+    const semEstoque=arr.filter(p=>getEstoque(p)===0).length;
+    const baixoEstoque=arr.filter(p=>{const e=getEstoque(p);return e>0&&e<=5;}).length;
+    const valorTotal=arr.reduce((s,p)=>{
+      const e=getEstoque(p);const pr=parseFloat(p.price||p.preco||p.valor||0);return s+(e*pr);
+    },0);
+    kpiRow.style.display='grid';
+    kpiRow.innerHTML=`
+      <div class="kpi-card"><div class="kpi-val">${total}</div><div class="kpi-lbl">Total de Itens</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--danger)">${semEstoque}</div><div class="kpi-lbl">Sem Estoque</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent)">${baixoEstoque}</div><div class="kpi-lbl">Estoque Baixo (≤5)</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent2);font-size:22px">${valorTotal>0?'R$ '+valorTotal.toLocaleString('pt-BR',{minimumFractionDigits:2}):'-'}</div><div class="kpi-lbl">Valor em Estoque</div></div>
+    `;
+  }
+
+  if(!arr.length){
+    wrap.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-muted)">Nenhum produto encontrado.</div>';
+    return;
+  }
+
+  const rows=arr.map(p=>{
+    const nome=p.name||p.nome||p.descricao||p.description||'(sem nome)';
+    const cat=p.category||p.categoria||p.grupo||p.group||'';
+    const est=getEstoque(p);
+    const cls=est===0?'estoque-zero':est<=5?'estoque-low':'estoque-ok';
+    const preco=parseFloat(p.price||p.preco||p.valor||0);
+    const precoStr=preco>0?'R$ '+preco.toLocaleString('pt-BR',{minimumFractionDigits:2}):'-';
+    const cod=p.sku||p.code||p.codigo||p.id||'';
+    return`<tr>
+      <td><div class="prod-name">${nome}</div>${cat?`<div class="prod-cat">${cat}</div>`:''}</td>
+      <td style="color:var(--text-muted);font-size:12px">${cod}</td>
+      <td><span class="estoque-badge ${cls}">${est}</span></td>
+      <td class="prod-preco">${precoStr}</td>
+    </tr>`;
+  }).join('');
+
+  const prefix=fromCache?`<div style="font-size:12px;color:var(--accent);margin-bottom:10px">⚠ Exibindo dados do cache (${localStorage.getItem('tf_sinc')||'?'})</div>`:'';
+  wrap.innerHTML=prefix+`<div class="prod-table-wrap">
+    <table class="prod-table">
+      <thead><tr>
+        <th>Produto</th><th>Código / SKU</th><th>Estoque</th><th>Preço</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function getEstoque(p){
+  const v=p.stock??p.estoque??p.quantity??p.quantidade??p.stock_quantity??p.stockQuantity??p.saldo??null;
+  if(v===null||v===undefined||v==='')return '-';
+  return parseInt(v)||0;
 }
 
 // Auto-refresh
