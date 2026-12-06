@@ -9,13 +9,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Buscar produtos
+      - name: Buscar produtos (com debug)
         run: |
-          curl -sf \
+          echo "Testando autenticacao..."
+          HTTP_CODE=$(curl -s -o resposta.json -w "%{http_code}" \
             -H "Authorization: Bearer ${{ secrets.TF_SK }}" \
             -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=100" \
-            -o produtos.json
+            "https://integracao.tecnofit.com.br/v1/products?limit=100")
+          echo "HTTP Status: $HTTP_CODE"
+          echo "Resposta da API:"
+          cat resposta.json
+          if [ "$HTTP_CODE" = "200" ]; then
+            cp resposta.json produtos.json
+            echo "Sucesso! Salvando produtos.json"
+          else
+            echo "Erro HTTP $HTTP_CODE - verifique o token e endpoint"
+            exit 1
+          fi
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
