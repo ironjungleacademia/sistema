@@ -358,14 +358,6 @@ textarea{resize:vertical;min-height:70px}
       <button class="btn btn-primary btn-sm" id="btnSyncProd" onclick="syncProdutos()">🔄 Sincronizar</button>
     </div>
     <div id="prodKpiRow" class="prod-kpi-row" style="display:none"></div>
-    <div id="prodConfigBox" class="prod-config-box" style="display:none">
-      <h4>⚙ Configurar Endpoint da API Tecnofit</h4>
-      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Informe a URL correta da API de produtos. Consulte o suporte da Tecnofit ou verifique em <strong>Configurações → Integrações → API</strong>.</p>
-      <div class="prod-config-row">
-        <input class="prod-config-input" type="text" id="prodEndpointInput" placeholder="https://api.tecnofit.com.br/v1/products">
-        <button class="btn btn-secondary btn-sm" onclick="salvarEndpointProd()">Salvar e testar</button>
-      </div>
-    </div>
     <div id="prodErrorBox" style="display:none"></div>
     <div id="prodTableWrap"></div>
   </div>
@@ -995,74 +987,28 @@ function renderDash(){
 }
 
 // ── PRODUTOS ──
-const TF_PK = 'pk_tf_CfiEXLDCqA7TN9j';
-const TF_SK = 'sk_tf_dIXdlWHe4KYaOZ494jO6';
-const TF_AUTH = 'Bearer ' + TF_SK;
-const TF_ENDPOINTS = [
-  'https://integracao.tecnofit.com.br/v1/products',
-  'https://api.tecnofit.com.br/v1/products',
-  'https://api.tecnofit.com.br/products',
-  'https://api.tecnofit.com.br/v2/products',
-  'https://api.tecnofit.com.br/v1/stock'
-];
 let produtosData = [];
-let prodEndpointOk = localStorage.getItem('tf_endpoint') || '';
 let prodUltimaSinc = localStorage.getItem('tf_sinc') || '';
-
-async function fetchTecnofit(url){
-  try{
-    const r = await fetch(url, {
-      headers: {
-        'Authorization': TF_AUTH,
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      }
-    });
-    if(!r.ok) return {_erro: true, status: r.status, msg: await r.text()};
-    return await r.json();
-  } catch(e){
-    return {_erro: true, msg: e.message};
-  }
-}
 
 async function syncProdutos(){
   const btn = document.getElementById('btnSyncProd');
-  btn.disabled = true; btn.textContent = '⏳ Sincronizando...';
+  btn.disabled = true; btn.textContent = '⏳ Carregando...';
   document.getElementById('prodErrorBox').style.display='none';
-  document.getElementById('prodTableWrap').innerHTML='<div class="loading"><div class="spinner"></div>Buscando produtos na Tecnofit...</div>';
-
-  // Se já tem endpoint salvo, usa ele
-  let endpoint = prodEndpointOk || document.getElementById('prodEndpointInput')?.value?.trim() || '';
-  let resultado = null;
-
-  if(endpoint){
-    resultado = await fetchTecnofit(endpoint);
-    if(resultado && !resultado._erro){
-      await processarProdutos(resultado, endpoint);
-      btn.disabled=false; btn.textContent='🔄 Sincronizar';
-      return;
-    }
+  document.getElementById('prodTableWrap').innerHTML='<div class="loading"><div class="spinner"></div>Carregando produtos...</div>';
+  try{
+    const r = await fetch('produtos.json?v=' + Date.now());
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    await processarProdutos(data);
+  } catch(e){
+    btn.disabled=false; btn.textContent='🔄 Sincronizar';
+    mostrarErroProd(e.message);
+    return;
   }
-
-  // Tenta endpoints automaticamente
-  for(const ep of TF_ENDPOINTS){
-    document.getElementById('prodTableWrap').innerHTML=`<div class="loading"><div class="spinner"></div>Tentando: ${ep}</div>`;
-    resultado = await fetchTecnofit(ep);
-    if(resultado && !resultado._erro){
-      await processarProdutos(resultado, ep);
-      btn.disabled=false; btn.textContent='🔄 Sincronizar';
-      return;
-    }
-  }
-
-  // Nenhum endpoint funcionou
   btn.disabled=false; btn.textContent='🔄 Sincronizar';
-  mostrarErroProd(resultado);
 }
 
-async function processarProdutos(data, endpoint){
-  prodEndpointOk = endpoint;
-  localStorage.setItem('tf_endpoint', endpoint);
+async function processarProdutos(data){
   prodUltimaSinc = new Date().toLocaleString('pt-BR');
   localStorage.setItem('tf_sinc', prodUltimaSinc);
   localStorage.setItem('tf_produtos', JSON.stringify(data));
@@ -1075,25 +1021,22 @@ async function processarProdutos(data, endpoint){
             data.results && Array.isArray(data.results) ? data.results : [];
 
   produtosData = arr;
-  document.getElementById('prodConfigBox').style.display='none';
   document.getElementById('prodErrorBox').style.display='none';
   document.getElementById('prodSyncInfo').textContent = '• Sincronizado ' + prodUltimaSinc;
   renderTabelaProdutos(arr);
-  toast('✓ Produtos sincronizados! ('+arr.length+')','var(--accent2)');
+  toast('✓ Produtos carregados! ('+arr.length+')','var(--accent2)');
 }
 
-function mostrarErroProd(res){
-  const isCors = res && res.msg && (res.msg.includes('Failed to fetch') || res.msg.includes('NetworkError') || res.msg.includes('CORS'));
+function mostrarErroProd(msg){
+  const is404 = msg && (msg.includes('404') || msg.includes('Not Found'));
   const errBox = document.getElementById('prodErrorBox');
   errBox.style.display='block';
   errBox.innerHTML=`<div class="prod-error-box">
-    <h4>❌ ${isCors?'Bloqueio de CORS':'Erro ao conectar à API Tecnofit'}</h4>
-    <p>${isCors
-      ? 'A API da Tecnofit está bloqueando requisições diretas do navegador (CORS). Isso é comum em APIs que não foram configuradas para acesso externo.<br><br><strong>Soluções:</strong><br>1️⃣ Peça ao suporte da Tecnofit a URL correta da API pública<br>2️⃣ Verifique em <strong>Configurações → Integrações → API</strong> no painel Tecnofit<br>3️⃣ Me mande a URL correta que eu adiciono ao sistema'
-      : `Erro ${res?.status||'desconhecido'}: ${res?.msg||'Não foi possível conectar'}.<br><br>Verifique a URL da API em <strong>Configurações → Integrações</strong> no painel da Tecnofit.`}
-    </p>
+    <h4>${is404 ? '⏳ Aguardando primeira sincronização' : '❌ Erro ao carregar produtos'}</h4>
+    <p>${is404
+      ? 'O arquivo produtos.json ainda não foi gerado.<br><br>Execute o workflow <strong>Sync Produtos Tecnofit</strong> no GitHub Actions e clique em <strong>Sincronizar</strong> novamente.'
+      : 'Erro: '+msg+'<br><br>Verifique se o workflow foi executado com sucesso no GitHub Actions.'}</p>
   </div>`;
-  document.getElementById('prodConfigBox').style.display='block';
   document.getElementById('prodTableWrap').innerHTML='';
 
   // Carrega cache se tiver
@@ -1112,7 +1055,6 @@ function mostrarErroProd(res){
 function renderProdutos(){
   // Carrega cache imediatamente
   const cache = localStorage.getItem('tf_produtos');
-  const ep = localStorage.getItem('tf_endpoint')||'';
   if(cache){
     try{
       const arr=JSON.parse(cache);
@@ -1125,13 +1067,6 @@ function renderProdutos(){
     }catch(e){}
   }
   // Sem cache: sincroniza automaticamente
-  syncProdutos();
-}
-
-function salvarEndpointProd(){
-  const v=document.getElementById('prodEndpointInput').value.trim();
-  if(!v){toast('⚠ Informe a URL!','var(--danger)');return;}
-  prodEndpointOk=v;
   syncProdutos();
 }
 
