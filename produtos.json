@@ -98,13 +98,6 @@
     "stock": 0
   },
   {
-    "id": 626574,
-    "code": 626574,
-    "name": "CHEF WHEY ISO MORANGO",
-    "value": 225,
-    "stock": 0
-  },
-  {
     "id": 627464,
     "code": 627464,
     "name": "JAQUETA CROPPED - BRANCA",
@@ -137,20 +130,6 @@
     "code": 627473,
     "name": "BLUSA TULE - VERDE AGUA",
     "value": 35,
-    "stock": 0
-  },
-  {
-    "id": 627474,
-    "code": 627474,
-    "name": "BLUSA LISTRA PLUSSIZE - PRETO",
-    "value": 39.9,
-    "stock": 0
-  },
-  {
-    "id": 627475,
-    "code": 627475,
-    "name": "BLUSA LISTRA PLUSSIZE - BEGE",
-    "value": 39.9,
     "stock": 0
   },
   {
@@ -224,13 +203,6 @@
     "stock": 0
   },
   {
-    "id": 628000,
-    "code": 628000,
-    "name": "BLUSA LEAO HALTER VERDE MILITAR [GG]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
     "id": 628001,
     "code": 628001,
     "name": "BLUSA LEAO HALTER AZUL [GG]",
@@ -290,34 +262,6 @@
     "id": 628066,
     "code": 628066,
     "name": "BLUSA LEAO HALTER AZUL [XG]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 628067,
-    "code": 628067,
-    "name": "BLUSA LEAO HALTER VERDE MILITAR [P]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 628068,
-    "code": 628068,
-    "name": "BLUSA LEAO HALTER VERDE MILITAR [M]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 628069,
-    "code": 628069,
-    "name": "BLUSA LEAO HALTER VERDE MILITAR [G]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 628070,
-    "code": 628070,
-    "name": "BLUSA LEAO HALTER VERDE MILITAR [XG]",
     "value": 59.9,
     "stock": 0
   },
@@ -770,13 +714,6 @@
     "stock": 0
   },
   {
-    "id": 668867,
-    "code": 668867,
-    "name": "BLUSA BÁSICA DRYFIT LISO - CHUMBO [M]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
     "id": 668868,
     "code": 668868,
     "name": "BLUSA BÁSICA DRYFIT LISO - CHUMBO [G]",
@@ -789,27 +726,6 @@
     "name": "BLUSA BÁSICA DRYFIT LISO - CHUMBO [GG]",
     "value": 59.9,
     "stock": 3
-  },
-  {
-    "id": 668870,
-    "code": 668870,
-    "name": "BLUSA BÁSICA DRYFIT LISO - AZUL CLARO [P]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 668871,
-    "code": 668871,
-    "name": "BLUSA BÁSICA DRYFIT LISO - AZUL CLARO [M]",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 668872,
-    "code": 668872,
-    "name": "BLUSA BÁSICA DRYFIT LISO - AZUL CLARO [G]",
-    "value": 59.9,
-    "stock": 0
   },
   {
     "id": 668873,
@@ -850,13 +766,6 @@
     "id": 668933,
     "code": 668933,
     "name": "PRE TREINO FIREUP - FRUTAS VERMELHAS",
-    "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 669013,
-    "code": 669013,
-    "name": "BLUSA BÁSICA DRYFIT COLMEIA - BRANCA [P]",
     "value": 59.9,
     "stock": 0
   },
@@ -1638,41 +1547,6 @@
     "stock": 1
   },
   {
-    "id": 680622,
-    "code": 680622,
-    "name": "BLUSA OVERSIZED - MARROM [M]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 680623,
-    "code": 680623,
-    "name": "BLUSA OVERSIZED - MARROM [G]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 680624,
-    "code": 680624,
-    "name": "BLUSA OVERSIZED - MARROM [GG]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 680625,
-    "code": 680625,
-    "name": "BLUSA OVERSIZED - BRANCA [GG]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 680626,
-    "code": 680626,
-    "name": "BLUSA OVERSIZED - CINZA [GG]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
     "id": 681550,
     "code": 681550,
     "name": "TOP EM X - VINHO",
@@ -1743,46 +1617,11 @@
     "stock": 1
   },
   {
-    "id": 686718,
-    "code": 686718,
-    "name": "BLUSA OVERSIZED - BRANCA [P]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
     "id": 686719,
     "code": 686719,
     "name": "BLUSA OVERSIZED - BRANCA [M]",
     "value": 69.9,
     "stock": 1
-  },
-  {
-    "id": 686720,
-    "code": 686720,
-    "name": "BLUSA OVERSIZED - BRANCA [G]",
-    "value": 69.9,
-    "stock": 1
-  },
-  {
-    "id": 686721,
-    "code": 686721,
-    "name": "BLUSA OVERSIZED - CINZA [PP]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 686722,
-    "code": 686722,
-    "name": "BLUSA OVERSIZED - CINZA [P]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
-    "id": 686723,
-    "code": 686723,
-    "name": "BLUSA OVERSIZED - CINZA [M]",
-    "value": 69.9,
-    "stock": 0
   },
   {
     "id": 686953,
@@ -1967,13 +1806,6 @@
     "stock": 0
   },
   {
-    "id": 693911,
-    "code": 693911,
-    "name": "BLUSA OVERSIZED - MARROM [PP]",
-    "value": 69.9,
-    "stock": 0
-  },
-  {
     "id": 703573,
     "code": 703573,
     "name": "PRE TREINO BRUTALITY [FRUTAS TROPICAL]",
@@ -2013,48 +1845,6 @@
     "code": 705249,
     "name": "PROFIT 100% WHEY - BAUNILHA",
     "value": 139.9,
-    "stock": 0
-  },
-  {
-    "id": 716025,
-    "code": 716025,
-    "name": "BARRA DE PROTEINA SCORPION - AMENDOIM",
-    "value": 7,
-    "stock": 0
-  },
-  {
-    "id": 716026,
-    "code": 716026,
-    "name": "BARRA DE PROTEINA SCORPION - FRUTAS VERMELHAS",
-    "value": 7,
-    "stock": 0
-  },
-  {
-    "id": 725448,
-    "code": 725448,
-    "name": "BARRA DE PROTEINA SUPINO PROTEIN COCO",
-    "value": 7,
-    "stock": 0
-  },
-  {
-    "id": 726597,
-    "code": 726597,
-    "name": "BARRA DE PROTEINA SCORPION - CHOC C/ AVELÃ",
-    "value": 7,
-    "stock": 0
-  },
-  {
-    "id": 727078,
-    "code": 727078,
-    "name": "BARRA DE PROTEINA SCORPION - COOKIES",
-    "value": 7,
-    "stock": 0
-  },
-  {
-    "id": 729006,
-    "code": 729006,
-    "name": "BARRA DE PROTEINA SCORPION - FRUTAS VERMELHAS",
-    "value": 7,
     "stock": 0
   },
   {
@@ -2247,27 +2037,6 @@
     "stock": 0
   },
   {
-    "id": 748670,
-    "code": 748670,
-    "name": "BARRA DE PROTEINA SCORPION - BRIGADEIRO",
-    "value": 8,
-    "stock": 0
-  },
-  {
-    "id": 749428,
-    "code": 749428,
-    "name": "BARRA DE PROTEINA SCORPION - CAFÉ",
-    "value": 8,
-    "stock": 0
-  },
-  {
-    "id": 749431,
-    "code": 749431,
-    "name": "BARRA PROTEINA ABSOLUT - COOKIES",
-    "value": 9,
-    "stock": 0
-  },
-  {
     "id": 749691,
     "code": 749691,
     "name": "TOP AMANDA - LILAS COM VIES VERDE",
@@ -2331,34 +2100,6 @@
     "stock": 0
   },
   {
-    "id": 750125,
-    "code": 750125,
-    "name": "BARRA PROTEINA ABSOLUT - DOCE DE LEITE",
-    "value": 9,
-    "stock": 0
-  },
-  {
-    "id": 750504,
-    "code": 750504,
-    "name": "BARRA DE PROTEINA BLACKSKULL COCADA",
-    "value": 7.5,
-    "stock": 0
-  },
-  {
-    "id": 750505,
-    "code": 750505,
-    "name": "BARRA DE PROTEINA BLACKSKULL CHOCO BRANCO",
-    "value": 7.5,
-    "stock": 0
-  },
-  {
-    "id": 750506,
-    "code": 750506,
-    "name": "BARRA DE PROTEINA BLACKSKULL CHOC AO LEITE",
-    "value": 7.5,
-    "stock": 0
-  },
-  {
     "id": 752069,
     "code": 752069,
     "name": "BLUSA OVERSIZED SELVA - VERDE [P]",
@@ -2385,13 +2126,6 @@
     "name": "BLUSA OVERSIZED SELVA - VERDE [GG]",
     "value": 69.9,
     "stock": 1
-  },
-  {
-    "id": 752206,
-    "code": 752206,
-    "name": "BARRA SALTED BAR PÃO DE ALHO",
-    "value": 12,
-    "stock": 0
   },
   {
     "id": 754658,
@@ -2443,31 +2177,10 @@
     "stock": 1
   },
   {
-    "id": 755658,
-    "code": 755658,
-    "name": "BARRA DE PROTEINA SUPINO PROTEIN CHOCOLATE",
-    "value": 6,
-    "stock": 0
-  },
-  {
-    "id": 758666,
-    "code": 758666,
-    "name": "BARRA PROTEINA ABSOLUT - AVELÃ",
-    "value": 9,
-    "stock": 0
-  },
-  {
     "id": 758887,
     "code": 758887,
     "name": "CREATINA MONOHIDRATADA NEW MILLEN",
     "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 759739,
-    "code": 759739,
-    "name": "BARRA NUTRATA BACIO DI LATTE CARAMELO",
-    "value": 12,
     "stock": 0
   },
   {
@@ -2499,24 +2212,10 @@
     "stock": 0
   },
   {
-    "id": 763635,
-    "code": 763635,
-    "name": "BARRA POWER PROTEIN BAR DARK CHOC",
-    "value": 9,
-    "stock": 0
-  },
-  {
     "id": 763639,
     "code": 763639,
     "name": "CREATINA SHARK PRO 300G",
     "value": 59.9,
-    "stock": 0
-  },
-  {
-    "id": 764242,
-    "code": 764242,
-    "name": "BARRA ABSOLUT SENSE WHEY - CARAMELO AMENDOIM",
-    "value": 9,
     "stock": 0
   },
   {
@@ -2538,13 +2237,6 @@
     "code": 768420,
     "name": "CREATINA BODYACTION 300G",
     "value": 44,
-    "stock": 0
-  },
-  {
-    "id": 768421,
-    "code": 768421,
-    "name": "BARRA ABSOLUT SENSE WHEY - BRIGADEIRO",
-    "value": 9,
     "stock": 0
   },
   {
@@ -2727,7 +2419,7 @@
     "code": 775139,
     "name": "PERFUME HERBA FRUIT 30ML",
     "value": 64,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 775140,
@@ -2772,13 +2464,6 @@
     "stock": 0
   },
   {
-    "id": 775372,
-    "code": 775372,
-    "name": "BARRA PROTEINA MUSCLE HD - MORANGO",
-    "value": 12,
-    "stock": 0
-  },
-  {
     "id": 775858,
     "code": 775858,
     "name": "PERFUME SUNFLOWER 30ML",
@@ -2793,25 +2478,11 @@
     "stock": 0
   },
   {
-    "id": 778318,
-    "code": 778318,
-    "name": "BARRA PROTEIN CRISPY BROWNIE",
-    "value": 12,
-    "stock": 0
-  },
-  {
     "id": 778320,
     "code": 778320,
     "name": "CREATINA 3VS 300G",
     "value": 49.9,
     "stock": 3
-  },
-  {
-    "id": 778599,
-    "code": 778599,
-    "name": "BARRA BOLD WAFER AVELÃ",
-    "value": 12,
-    "stock": 0
   },
   {
     "id": 778819,
@@ -2931,13 +2602,6 @@
     "name": "PERFUME AQUAMARINE 30ML",
     "value": 64,
     "stock": 2
-  },
-  {
-    "id": 781783,
-    "code": 781783,
-    "name": "BARRA PROTEIN CRISP OVOMALTINE",
-    "value": 12,
-    "stock": 0
   },
   {
     "id": 783173,
