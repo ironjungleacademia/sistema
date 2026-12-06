@@ -9,23 +9,67 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Buscar produtos (com debug)
+
+      - name: Testar autenticacao Bearer SK
+        id: bearer_sk
         run: |
-          echo "Testando autenticacao..."
-          HTTP_CODE=$(curl -s -o resposta.json -w "%{http_code}" \
+          CODE=$(curl -s -o /tmp/r1.json -w "%{http_code}" \
             -H "Authorization: Bearer ${{ secrets.TF_SK }}" \
             -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=100")
-          echo "HTTP Status: $HTTP_CODE"
-          echo "Resposta da API:"
-          cat resposta.json
-          if [ "$HTTP_CODE" = "200" ]; then
-            cp resposta.json produtos.json
-            echo "Sucesso! Salvando produtos.json"
+            "https://integracao.tecnofit.com.br/v1/products?limit=5")
+          echo "Bearer SK → HTTP $CODE"
+          cat /tmp/r1.json
+          echo "code=$CODE" >> $GITHUB_OUTPUT
+
+      - name: Testar autenticacao Bearer PK
+        id: bearer_pk
+        run: |
+          CODE=$(curl -s -o /tmp/r2.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${{ secrets.TF_PK }}" \
+            -H "Accept: application/json" \
+            "https://integracao.tecnofit.com.br/v1/products?limit=5")
+          echo "Bearer PK → HTTP $CODE"
+          cat /tmp/r2.json
+          echo "code=$CODE" >> $GITHUB_OUTPUT
+
+      - name: Testar autenticacao Basic (PK:SK)
+        id: basic
+        run: |
+          TOKEN=$(echo -n "${{ secrets.TF_PK }}:${{ secrets.TF_SK }}" | base64)
+          CODE=$(curl -s -o /tmp/r3.json -w "%{http_code}" \
+            -H "Authorization: Basic $TOKEN" \
+            -H "Accept: application/json" \
+            "https://integracao.tecnofit.com.br/v1/products?limit=5")
+          echo "Basic PK:SK → HTTP $CODE"
+          cat /tmp/r3.json
+          echo "code=$CODE" >> $GITHUB_OUTPUT
+
+      - name: Salvar resultado que funcionou
+        run: |
+          SK="${{ steps.bearer_sk.outputs.code }}"
+          PK="${{ steps.bearer_pk.outputs.code }}"
+          BA="${{ steps.basic.outputs.code }}"
+          if [ "$SK" = "200" ]; then
+            echo "Bearer SK funcionou!"
+            curl -s -H "Authorization: Bearer ${{ secrets.TF_SK }}" \
+              -H "Accept: application/json" \
+              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
+          elif [ "$PK" = "200" ]; then
+            echo "Bearer PK funcionou!"
+            curl -s -H "Authorization: Bearer ${{ secrets.TF_PK }}" \
+              -H "Accept: application/json" \
+              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
+          elif [ "$BA" = "200" ]; then
+            echo "Basic funcionou!"
+            TOKEN=$(echo -n "${{ secrets.TF_PK }}:${{ secrets.TF_SK }}" | base64)
+            curl -s -H "Authorization: Basic $TOKEN" \
+              -H "Accept: application/json" \
+              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
           else
-            echo "Erro HTTP $HTTP_CODE - verifique o token e endpoint"
+            echo "Nenhum formato funcionou. Verifique os secrets TF_PK e TF_SK no GitHub."
             exit 1
           fi
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
