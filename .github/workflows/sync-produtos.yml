@@ -12,7 +12,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Login na Tecnofit e buscar produtos
+      - name: Login na Tecnofit e buscar TODOS os produtos
         run: |
           echo "=== Fazendo login na Tecnofit ==="
           LOGIN=$(curl -s -X POST "https://integracao.tecnofit.com.br/v1/auth/login" \
@@ -20,36 +20,80 @@ jobs:
             -H "Accept: application/json" \
             -d "{\"api_key\": \"${{ secrets.TF_PK }}\", \"api_secret\": \"${{ secrets.TF_SK }}\"}")
           echo "Resposta do login: $LOGIN"
-
-          # Tenta extrair o token (Tecnofit pode chamar de token, access_token ou data.token)
           TOKEN=$(echo "$LOGIN" | jq -r '.token // .access_token // .data.token // .data.access_token // empty')
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "ERRO: Não foi possível extrair o token."
+            exit 1
+          fi
           echo "Token obtido: ${TOKEN:0:20}..."
 
-          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
-            echo "ERRO: Não foi possível extrair o token. Resposta completa acima."
-            exit 1
-          fi
+          echo "=== Buscando todos os produtos (paginado) ==="
+          PAGE=1
+          LIMIT=100
+          ALL_ITEMS="[]"
 
-          echo "=== Buscando produtos ==="
-          HTTP_CODE=$(curl -s -o produtos.json -w "%{http_code}" \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=100")
-          echo "HTTP Status produtos: $HTTP_CODE"
+          while true; do
+            echo "--- Página $PAGE ---"
+            RESP=$(curl -s -w "\n%{http_code}" \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/json" \
+              "https://integracao.tecnofit.com.br/v1/products?limit=$LIMIT&page=$PAGE")
 
-          if [ "$HTTP_CODE" != "200" ]; then
-            cat produtos.json
-            echo "ERRO ao buscar produtos."
-            exit 1
-          fi
+            HTTP_CODE=$(echo "$RESP" | tail -n1)
+            BODY=$(echo "$RESP" | head -n -1)
 
-          echo "Produtos salvos com sucesso!"
-          cat produtos.json | jq 'length' 2>/dev/null || echo "(resposta não é array direto)"
+            if [ "$HTTP_CODE" != "200" ]; then
+              echo "ERRO HTTP $HTTP_CODE na página $PAGE"
+              echo "$BODY"
+              exit 1
+            fi
+
+            # Extrair array de itens (tenta vários formatos de resposta)
+            ITEMS=$(echo "$BODY" | jq -r '
+              if type == "array" then .
+              elif .data and (.data | type) == "array" then .data
+              elif .items and (.items | type) == "array" then .items
+              elif .products and (.products | type) == "array" then .products
+              elif .results and (.results | type) == "array" then .results
+              else []
+              end
+            ')
+
+            COUNT=$(echo "$ITEMS" | jq 'length')
+            echo "Itens nesta página: $COUNT"
+
+            if [ "$COUNT" -eq 0 ]; then
+              echo "Sem mais itens. Paginação concluída."
+              break
+            fi
+
+            # Acumular itens
+            ALL_ITEMS=$(echo "$ALL_ITEMS $ITEMS" | jq -s '.[0] + .[1]')
+
+            # Se retornou menos que o limit, chegou na última página
+            if [ "$COUNT" -lt "$LIMIT" ]; then
+              echo "Última página atingida."
+              break
+            fi
+
+            PAGE=$((PAGE + 1))
+
+            # Segurança: máximo 50 páginas (5000 produtos)
+            if [ "$PAGE" -gt 50 ]; then
+              echo "Limite de páginas atingido (50)."
+              break
+            fi
+          done
+
+          TOTAL=$(echo "$ALL_ITEMS" | jq 'length')
+          echo "=== Total de produtos: $TOTAL ==="
+          echo "$ALL_ITEMS" > produtos.json
+          echo "produtos.json salvo com $TOTAL itens."
 
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add produtos.json
-          git diff --staged --quiet || git commit -m "sync: produtos tecnofit"
+          git diff --staged --quiet || git commit -m "sync: produtos tecnofit ($(jq 'length' produtos.json) itens)"
           git push
