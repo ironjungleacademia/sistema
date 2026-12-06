@@ -367,6 +367,7 @@ textarea{resize:vertical;min-height:70px}
       <button class="cat-chip" data-cat="Suplementos" onclick="setCatFilter(this)">💊 Suplementos</button>
       <button class="cat-chip" data-cat="Perfumes" onclick="setCatFilter(this)">🌸 Perfumes</button>
       <button class="cat-chip" data-cat="Outros" onclick="setCatFilter(this)">📦 Outros</button>
+      <button class="cat-chip cat-chip-toggle" id="btnOcultarZero" onclick="toggleOcultarZero()">👁 Ocultar zerados</button>
     </div>
     <div id="prodKpiRow" class="prod-kpi-row" style="display:none"></div>
     <div id="prodErrorBox" style="display:none"></div>
@@ -1082,6 +1083,15 @@ function renderProdutos(){
 }
 
 let catFiltroAtivo = 'Todos';
+let ocultarZero = false;
+
+function toggleOcultarZero(){
+  ocultarZero = !ocultarZero;
+  const btn = document.getElementById('btnOcultarZero');
+  btn.classList.toggle('active', ocultarZero);
+  btn.textContent = ocultarZero ? '👁 Mostrar zerados' : '👁 Ocultar zerados';
+  filtrarProdutos();
+}
 
 function inferirCategoria(nome){
   const n = (nome||'').toUpperCase();
@@ -1109,7 +1119,8 @@ function filtrarProdutos(){
     const cat=inferirCategoria(p.name||p.nome||'');
     const matchText = !q || nome.includes(q);
     const matchCat = catFiltroAtivo==='Todos' || cat===catFiltroAtivo;
-    return matchText && matchCat;
+    const matchZero = !ocultarZero || getEstoque(p) > 0;
+    return matchText && matchCat && matchZero;
   });
   renderTabelaProdutos(filtrados,false,true);
 }
