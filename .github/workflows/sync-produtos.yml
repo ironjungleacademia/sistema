@@ -10,65 +10,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Testar autenticacao Bearer SK
-        id: bearer_sk
+      - name: Login na Tecnofit e buscar produtos
         run: |
-          CODE=$(curl -s -o /tmp/r1.json -w "%{http_code}" \
-            -H "Authorization: Bearer ${{ secrets.TF_SK }}" \
+          echo "=== Fazendo login na Tecnofit ==="
+          LOGIN=$(curl -s -X POST "https://integracao.tecnofit.com.br/v1/auth/login" \
+            -H "Content-Type: application/json" \
             -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=5")
-          echo "Bearer SK → HTTP $CODE"
-          cat /tmp/r1.json
-          echo "code=$CODE" >> $GITHUB_OUTPUT
+            -d "{\"api_key\": \"${{ secrets.TF_PK }}\", \"api_secret\": \"${{ secrets.TF_SK }}\"}")
+          echo "Resposta do login: $LOGIN"
 
-      - name: Testar autenticacao Bearer PK
-        id: bearer_pk
-        run: |
-          CODE=$(curl -s -o /tmp/r2.json -w "%{http_code}" \
-            -H "Authorization: Bearer ${{ secrets.TF_PK }}" \
-            -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=5")
-          echo "Bearer PK → HTTP $CODE"
-          cat /tmp/r2.json
-          echo "code=$CODE" >> $GITHUB_OUTPUT
+          # Tenta extrair o token (Tecnofit pode chamar de token, access_token ou data.token)
+          TOKEN=$(echo "$LOGIN" | jq -r '.token // .access_token // .data.token // .data.access_token // empty')
+          echo "Token obtido: ${TOKEN:0:20}..."
 
-      - name: Testar autenticacao Basic (PK:SK)
-        id: basic
-        run: |
-          TOKEN=$(echo -n "${{ secrets.TF_PK }}:${{ secrets.TF_SK }}" | base64)
-          CODE=$(curl -s -o /tmp/r3.json -w "%{http_code}" \
-            -H "Authorization: Basic $TOKEN" \
-            -H "Accept: application/json" \
-            "https://integracao.tecnofit.com.br/v1/products?limit=5")
-          echo "Basic PK:SK → HTTP $CODE"
-          cat /tmp/r3.json
-          echo "code=$CODE" >> $GITHUB_OUTPUT
-
-      - name: Salvar resultado que funcionou
-        run: |
-          SK="${{ steps.bearer_sk.outputs.code }}"
-          PK="${{ steps.bearer_pk.outputs.code }}"
-          BA="${{ steps.basic.outputs.code }}"
-          if [ "$SK" = "200" ]; then
-            echo "Bearer SK funcionou!"
-            curl -s -H "Authorization: Bearer ${{ secrets.TF_SK }}" \
-              -H "Accept: application/json" \
-              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
-          elif [ "$PK" = "200" ]; then
-            echo "Bearer PK funcionou!"
-            curl -s -H "Authorization: Bearer ${{ secrets.TF_PK }}" \
-              -H "Accept: application/json" \
-              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
-          elif [ "$BA" = "200" ]; then
-            echo "Basic funcionou!"
-            TOKEN=$(echo -n "${{ secrets.TF_PK }}:${{ secrets.TF_SK }}" | base64)
-            curl -s -H "Authorization: Basic $TOKEN" \
-              -H "Accept: application/json" \
-              "https://integracao.tecnofit.com.br/v1/products?limit=100" -o produtos.json
-          else
-            echo "Nenhum formato funcionou. Verifique os secrets TF_PK e TF_SK no GitHub."
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "ERRO: Não foi possível extrair o token. Resposta completa acima."
             exit 1
           fi
+
+          echo "=== Buscando produtos ==="
+          HTTP_CODE=$(curl -s -o produtos.json -w "%{http_code}" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/json" \
+            "https://integracao.tecnofit.com.br/v1/products?limit=100")
+          echo "HTTP Status produtos: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            cat produtos.json
+            echo "ERRO ao buscar produtos."
+            exit 1
+          fi
+
+          echo "Produtos salvos com sucesso!"
+          cat produtos.json | jq 'length' 2>/dev/null || echo "(resposta não é array direto)"
 
       - name: Commit
         run: |
