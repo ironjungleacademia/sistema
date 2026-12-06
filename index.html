@@ -222,6 +222,10 @@ textarea{resize:vertical;min-height:70px}
 .prod-config-input{flex:1;min-width:200px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:12px;padding:7px 10px;outline:none;transition:border-color .15s}
 .prod-config-input:focus{border-color:var(--accent)}
 .prod-kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.cat-filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cat-chip{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s}
+.cat-chip:hover{border-color:var(--accent);color:var(--accent)}
+.cat-chip.active{background:var(--accent);color:#000;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -356,6 +360,13 @@ textarea{resize:vertical;min-height:70px}
         <input class="search-prod" type="text" id="searchProd" placeholder="Buscar produto..." oninput="filtrarProdutos()">
       </div>
       <button class="btn btn-primary btn-sm" id="btnSyncProd" onclick="syncProdutos()">🔄 Sincronizar</button>
+    </div>
+    <div class="cat-filter-row" id="catFilterRow">
+      <button class="cat-chip active" data-cat="Todos" onclick="setCatFilter(this)">Todos</button>
+      <button class="cat-chip" data-cat="Vestuário" onclick="setCatFilter(this)">👕 Vestuário</button>
+      <button class="cat-chip" data-cat="Suplementos" onclick="setCatFilter(this)">💊 Suplementos</button>
+      <button class="cat-chip" data-cat="Perfumes" onclick="setCatFilter(this)">🌸 Perfumes</button>
+      <button class="cat-chip" data-cat="Outros" onclick="setCatFilter(this)">📦 Outros</button>
     </div>
     <div id="prodKpiRow" class="prod-kpi-row" style="display:none"></div>
     <div id="prodErrorBox" style="display:none"></div>
@@ -1070,13 +1081,35 @@ function renderProdutos(){
   syncProdutos();
 }
 
+let catFiltroAtivo = 'Todos';
+
+function inferirCategoria(nome){
+  const n = (nome||'').toUpperCase();
+  const suplementos = ['WHEY','ISOLATE','CREATINA','BCAA','PROTEINA','COLAGENO','VITAMINA','RAPID','FUSE','SACHÊ','SACHE','CASEINA','HIPERCALORICO','DEXTROSE','MALTODEXTRINA','CAFEINA','TERMOGENICO','GLUTAMINA','ALBUMINA','OMEGA'];
+  const vestuario = ['BLUSA','REGATA','TOP','SHORT','JAQUETA','CROPPED','CONJUNTO','CALCA','LEGGING','MEIA','BERMUDA','CAMISETA','CAMISA','BODY','MACACAO','SAIA','VESTIDO'];
+  const perfumes = ['PERFUME','PARFUM','EDP','EDT','FRAGRANCIA','DEOS','COLONIA','DESODORANTE'];
+  if(suplementos.some(k=>n.includes(k))) return 'Suplementos';
+  if(vestuario.some(k=>n.includes(k))) return 'Vestuário';
+  if(perfumes.some(k=>n.includes(k))) return 'Perfumes';
+  return 'Outros';
+}
+
+function setCatFilter(btn){
+  document.querySelectorAll('.cat-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  catFiltroAtivo = btn.dataset.cat;
+  filtrarProdutos();
+}
+
 function filtrarProdutos(){
   if(!produtosData.length)return;
   const q=document.getElementById('searchProd').value.toLowerCase();
   const filtrados=produtosData.filter(p=>{
     const nome=(p.name||p.nome||p.descricao||p.description||'').toLowerCase();
-    const cat=(p.category||p.categoria||p.grupo||'').toLowerCase();
-    return nome.includes(q)||cat.includes(q);
+    const cat=inferirCategoria(p.name||p.nome||'');
+    const matchText = !q || nome.includes(q);
+    const matchCat = catFiltroAtivo==='Todos' || cat===catFiltroAtivo;
+    return matchText && matchCat;
   });
   renderTabelaProdutos(filtrados,false,true);
 }
@@ -1091,7 +1124,7 @@ function renderTabelaProdutos(arr, fromCache=false, fromFilter=false){
     const semEstoque=arr.filter(p=>getEstoque(p)===0).length;
     const baixoEstoque=arr.filter(p=>{const e=getEstoque(p);return e>0&&e<=5;}).length;
     const valorTotal=arr.reduce((s,p)=>{
-      const e=getEstoque(p);const pr=parseFloat(p.price||p.preco||p.valor||0);return s+(e*pr);
+      const e=getEstoque(p);const pr=parseFloat(p.value||p.price||p.preco||p.valor||0);return s+(e>0?e*pr:0);
     },0);
     kpiRow.style.display='grid';
     kpiRow.innerHTML=`
@@ -1109,10 +1142,10 @@ function renderTabelaProdutos(arr, fromCache=false, fromFilter=false){
 
   const rows=arr.map(p=>{
     const nome=p.name||p.nome||p.descricao||p.description||'(sem nome)';
-    const cat=p.category||p.categoria||p.grupo||p.group||'';
+    const cat=inferirCategoria(nome);
     const est=getEstoque(p);
     const cls=est===0?'estoque-zero':est<=5?'estoque-low':'estoque-ok';
-    const preco=parseFloat(p.price||p.preco||p.valor||0);
+    const preco=parseFloat(p.value||p.price||p.preco||p.valor||0);
     const precoStr=preco>0?'R$ '+preco.toLocaleString('pt-BR',{minimumFractionDigits:2}):'-';
     const cod=p.sku||p.code||p.codigo||p.id||'';
     return`<tr>
