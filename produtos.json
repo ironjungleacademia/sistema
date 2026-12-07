@@ -2454,7 +2454,7 @@
     "code": 775144,
     "name": "PERFUME MISTERY 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 1
   },
   {
     "id": 775145,
@@ -2496,7 +2496,7 @@
     "code": 778820,
     "name": "REGATA MACHAO OVERSIZED - BRANCA [M]",
     "value": 54.9,
-    "stock": 4
+    "stock": 5
   },
   {
     "id": 778821,
@@ -2608,14 +2608,14 @@
     "code": 783173,
     "name": "BARRA DE PROTEÍNA BENDÚ - COOKIES",
     "value": 12,
-    "stock": 3
+    "stock": 2
   },
   {
     "id": 783174,
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 10
+    "stock": 9
   },
   {
     "id": 783175,
@@ -2650,6 +2650,27 @@
     "code": 784773,
     "name": "PERFUME ASLAN 30ML",
     "value": 64,
+    "stock": 2
+  },
+  {
+    "id": 785041,
+    "code": 785041,
+    "name": "CROPPED OVER LIFTING CLUB - BEGE [P]",
+    "value": 49.9,
+    "stock": 3
+  },
+  {
+    "id": 785042,
+    "code": 785042,
+    "name": "CROPPED OVER LIFTING CLUB - MARROM [P]",
+    "value": 49.9,
+    "stock": 2
+  },
+  {
+    "id": 785043,
+    "code": 785043,
+    "name": "CROPPED OVER LIFTING CLUB - BRANCA [P]",
+    "value": 49.9,
     "stock": 2
   }
 ]
