@@ -2622,7 +2622,7 @@
     "code": 783175,
     "name": "DARKLAB CREATINE PROTEIN BAR - TRUFA AVELÃ",
     "value": 10,
-    "stock": 9
+    "stock": 8
   },
   {
     "id": 783176,
@@ -2657,14 +2657,14 @@
     "code": 785041,
     "name": "CROPPED OVER LIFTING CLUB - BEGE [P]",
     "value": 49.9,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 785042,
     "code": 785042,
     "name": "CROPPED OVER LIFTING CLUB - MARROM [P]",
     "value": 49.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 785043,
