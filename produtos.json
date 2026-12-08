@@ -2531,7 +2531,7 @@
     "code": 778826,
     "name": "REGATA MACHAO OVERSIZED - PRETO [M]",
     "value": 54.9,
-    "stock": 3
+    "stock": 2
   },
   {
     "id": 778827,
@@ -2552,7 +2552,7 @@
     "code": 779302,
     "name": "BARRA OHYEAH! CHOC BRANCO",
     "value": 10,
-    "stock": 3
+    "stock": 2
   },
   {
     "id": 779303,
@@ -2608,7 +2608,7 @@
     "code": 783173,
     "name": "BARRA DE PROTEÍNA BENDÚ - COOKIES",
     "value": 12,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 783174,
@@ -2657,20 +2657,20 @@
     "code": 785041,
     "name": "CROPPED OVER LIFTING CLUB - BEGE [P]",
     "value": 49.9,
-    "stock": 3
+    "stock": 2
   },
   {
     "id": 785042,
     "code": 785042,
     "name": "CROPPED OVER LIFTING CLUB - MARROM [P]",
     "value": 49.9,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 785043,
     "code": 785043,
     "name": "CROPPED OVER LIFTING CLUB - BRANCA [P]",
     "value": 49.9,
-    "stock": 2
+    "stock": 0
   }
 ]
