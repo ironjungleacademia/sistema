@@ -2531,7 +2531,7 @@
     "code": 778826,
     "name": "REGATA MACHAO OVERSIZED - PRETO [M]",
     "value": 54.9,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 778827,
@@ -2552,14 +2552,14 @@
     "code": 779302,
     "name": "BARRA OHYEAH! CHOC BRANCO",
     "value": 10,
-    "stock": 2
+    "stock": 0
   },
   {
     "id": 779303,
     "code": 779303,
     "name": "BARRA OHYEAH! SHORTCAKE",
     "value": 10,
-    "stock": 12
+    "stock": 11
   },
   {
     "id": 781339,
@@ -2594,7 +2594,7 @@
     "code": 781345,
     "name": "PERFUME MISTERY 100ML",
     "value": 139.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 781675,
@@ -2615,7 +2615,7 @@
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 9
+    "stock": 5
   },
   {
     "id": 783175,
@@ -2657,7 +2657,7 @@
     "code": 785041,
     "name": "CROPPED OVER LIFTING CLUB - BEGE [P]",
     "value": 49.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 785042,
