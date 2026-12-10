@@ -370,7 +370,8 @@ textarea{resize:vertical;min-height:70px}
       <button class="cat-chip" data-cat="Suplementos" onclick="setCatFilter(this)">💊 Suplementos</button>
       <button class="cat-chip" data-cat="Perfumes" onclick="setCatFilter(this)">🌸 Perfumes</button>
       <button class="cat-chip" data-cat="Outros" onclick="setCatFilter(this)">📦 Outros</button>
-      <button class="cat-chip cat-chip-toggle" id="btnOcultarZero" onclick="toggleOcultarZero()">👁 Ocultar zerados</button>
+      <button class="cat-chip cat-chip-toggle" id="btnOcultarZero" onclick="setFiltroEstoque('ocultar')">👁 Ocultar zerados</button>
+      <button class="cat-chip cat-chip-toggle" id="btnSoZerados" onclick="setFiltroEstoque('so')">⚠ Só zerados</button>
     </div>
     <div id="prodKpiRow" class="prod-kpi-row" style="display:none"></div>
     <div id="prodErrorBox" style="display:none"></div>
@@ -1153,13 +1154,12 @@ function renderProdutos(){
 }
 
 let catFiltroAtivo = 'Todos';
-let ocultarZero = false;
+let filtroEstoque = 'todos'; // todos | ocultar | so
 
-function toggleOcultarZero(){
-  ocultarZero = !ocultarZero;
-  const btn = document.getElementById('btnOcultarZero');
-  btn.classList.toggle('active', ocultarZero);
-  btn.textContent = ocultarZero ? '👁 Mostrar zerados' : '👁 Ocultar zerados';
+function setFiltroEstoque(modo){
+  filtroEstoque = (filtroEstoque===modo) ? 'todos' : modo;
+  document.getElementById('btnOcultarZero').classList.toggle('active', filtroEstoque==='ocultar');
+  document.getElementById('btnSoZerados').classList.toggle('active', filtroEstoque==='so');
   filtrarProdutos();
 }
 
@@ -1189,7 +1189,8 @@ function filtrarProdutos(){
     const cat=inferirCategoria(p.name||p.nome||'');
     const matchText = !q || nome.includes(q);
     const matchCat = catFiltroAtivo==='Todos' || cat===catFiltroAtivo;
-    const matchZero = !ocultarZero || getEstoque(p) > 0;
+    const est = getEstoque(p);
+    const matchZero = filtroEstoque==='todos' || (filtroEstoque==='ocultar' ? est>0 : est===0);
     return matchText && matchCat && matchZero;
   });
   renderTabelaProdutos(filtrados,false,true);
