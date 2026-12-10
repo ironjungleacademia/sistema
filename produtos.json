@@ -2545,7 +2545,7 @@
     "code": 779301,
     "name": "BARRA OHYEAH! CHOC E AVELÃ",
     "value": 10,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 779302,
@@ -2559,7 +2559,7 @@
     "code": 779303,
     "name": "BARRA OHYEAH! SHORTCAKE",
     "value": 10,
-    "stock": 11
+    "stock": 10
   },
   {
     "id": 781339,
@@ -2573,14 +2573,14 @@
     "code": 781340,
     "name": "PERFUME ANTEROS 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 781341,
     "code": 781341,
     "name": "PERFUME TORO21 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 781343,
@@ -2615,14 +2615,14 @@
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 5
+    "stock": 3
   },
   {
     "id": 783175,
     "code": 783175,
     "name": "DARKLAB CREATINE PROTEIN BAR - TRUFA AVELÃ",
     "value": 10,
-    "stock": 8
+    "stock": 7
   },
   {
     "id": 783176,
@@ -2650,7 +2650,7 @@
     "code": 784773,
     "name": "PERFUME ASLAN 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 785041,
