@@ -2293,7 +2293,7 @@
     "code": 768646,
     "name": "PERFUME ZIRVE 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 1
   },
   {
     "id": 768648,
@@ -2392,13 +2392,6 @@
     "name": "PERFUME ANISHE 30ML",
     "value": 64,
     "stock": 2
-  },
-  {
-    "id": 774805,
-    "code": 774805,
-    "name": "PERFUME ADVENTURE 30ML",
-    "value": 64,
-    "stock": 0
   },
   {
     "id": 775127,
@@ -2615,7 +2608,7 @@
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 783175,
@@ -2672,5 +2665,12 @@
     "name": "CROPPED OVER LIFTING CLUB - BRANCA [P]",
     "value": 49.9,
     "stock": 0
+  },
+  {
+    "id": 786057,
+    "code": 786057,
+    "name": "PERFUME ADVENTURE 30ML",
+    "value": 64,
+    "stock": 2
   }
 ]
