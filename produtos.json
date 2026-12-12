@@ -2422,13 +2422,6 @@
     "stock": 2
   },
   {
-    "id": 775141,
-    "code": 775141,
-    "name": "PERFUME REVOLVER 30ML",
-    "value": 64,
-    "stock": 0
-  },
-  {
     "id": 775142,
     "code": 775142,
     "name": "PERFUME CAHERA 30ML",
@@ -2447,7 +2440,7 @@
     "code": 775144,
     "name": "PERFUME MISTERY 30ML",
     "value": 64,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 775145,
@@ -2538,7 +2531,7 @@
     "code": 779301,
     "name": "BARRA OHYEAH! CHOC E AVELÃ",
     "value": 10,
-    "stock": 0
+    "stock": 11
   },
   {
     "id": 779302,
@@ -2622,7 +2615,7 @@
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 12
+    "stock": 11
   },
   {
     "id": 783879,
@@ -2671,6 +2664,13 @@
     "code": 786057,
     "name": "PERFUME ADVENTURE 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
+  },
+  {
+    "id": 786177,
+    "code": 786177,
+    "name": "PERFUME REVOLVER 30ML",
+    "value": 64,
+    "stock": 0
   }
 ]
