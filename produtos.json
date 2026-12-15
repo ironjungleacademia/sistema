@@ -2195,7 +2195,7 @@
     "code": 762047,
     "name": "BLUSA OVERSIZED VEGETA [M]",
     "value": 69.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 762048,
@@ -2223,7 +2223,7 @@
     "code": 767776,
     "name": "PRE TREINO VENOM DARK LAB [DOSE]",
     "value": 5,
-    "stock": 6
+    "stock": 4
   },
   {
     "id": 767777,
@@ -2284,9 +2284,9 @@
   {
     "id": 768645,
     "code": 768645,
-    "name": "PERFUME SICÍLIA 30ML",
+    "name": "PERFUME SICILIANO 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 2
   },
   {
     "id": 768646,
@@ -2433,7 +2433,7 @@
     "code": 775144,
     "name": "PERFUME MISTERY 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 1
   },
   {
     "id": 775145,
@@ -2538,7 +2538,7 @@
     "code": 779303,
     "name": "BARRA OHYEAH! SHORTCAKE",
     "value": 10,
-    "stock": 10
+    "stock": 9
   },
   {
     "id": 781339,
@@ -2594,7 +2594,7 @@
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 783175,
@@ -2608,7 +2608,7 @@
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 10
+    "stock": 9
   },
   {
     "id": 783879,
@@ -2664,12 +2664,33 @@
     "code": 786177,
     "name": "PERFUME REVOLVER 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 1
   },
   {
     "id": 786361,
     "code": 786361,
     "name": "PERFUME DARK BLUE 30ML",
+    "value": 64,
+    "stock": 2
+  },
+  {
+    "id": 786419,
+    "code": 786419,
+    "name": "PERFUME YVES 30ML",
+    "value": 64,
+    "stock": 1
+  },
+  {
+    "id": 786420,
+    "code": 786420,
+    "name": "PERFUME CLUB ROSÉ 30ML",
+    "value": 64,
+    "stock": 2
+  },
+  {
+    "id": 786422,
+    "code": 786422,
+    "name": "PERFUME CITRUS VETIVER 30ML",
     "value": 64,
     "stock": 2
   }
