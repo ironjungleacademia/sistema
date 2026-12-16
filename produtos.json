@@ -2223,7 +2223,7 @@
     "code": 767776,
     "name": "PRE TREINO VENOM DARK LAB [DOSE]",
     "value": 5,
-    "stock": 4
+    "stock": 3
   },
   {
     "id": 767777,
@@ -2398,7 +2398,7 @@
     "code": 775127,
     "name": "PERFUME VIBRATION 30ML",
     "value": 64,
-    "stock": 0
+    "stock": 1
   },
   {
     "id": 775139,
@@ -2601,14 +2601,14 @@
     "code": 783175,
     "name": "DARKLAB CREATINE PROTEIN BAR - TRUFA AVELÃ",
     "value": 10,
-    "stock": 6
+    "stock": 5
   },
   {
     "id": 783176,
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 9
+    "stock": 6
   },
   {
     "id": 783879,
