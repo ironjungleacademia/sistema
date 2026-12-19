@@ -15,7 +15,7 @@ jobs:
       - name: Login na Tecnofit e buscar TODOS os produtos
         run: |
           echo "=== Fazendo login na Tecnofit ==="
-          LOGIN=$(curl -s -X POST "https://integracao.tecnofit.com.br/v1/auth/login" \
+          LOGIN=$(curl -sS --http1.1 --retry 5 --retry-delay 5 --retry-all-errors --max-time 60 -X POST "https://integracao.tecnofit.com.br/v1/auth/login" \
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
             -d "{\"api_key\": \"${{ secrets.TF_PK }}\", \"api_secret\": \"${{ secrets.TF_SK }}\"}")
@@ -34,7 +34,7 @@ jobs:
 
           while true; do
             echo "--- Página $PAGE ---"
-            RESP=$(curl -s -w "\n%{http_code}" \
+            RESP=$(curl -sS --http1.1 --retry 5 --retry-delay 5 --retry-all-errors --max-time 60 -w "\n%{http_code}" \
               -H "Authorization: Bearer $TOKEN" \
               -H "Accept: application/json" \
               "https://integracao.tecnofit.com.br/v1/products?limit=$LIMIT&page=$PAGE")
