@@ -2223,7 +2223,7 @@
     "code": 767776,
     "name": "PRE TREINO VENOM DARK LAB [DOSE]",
     "value": 5,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 767777,
@@ -2524,7 +2524,7 @@
     "code": 779301,
     "name": "BARRA OHYEAH! CHOC E AVELÃ",
     "value": 10,
-    "stock": 8
+    "stock": 7
   },
   {
     "id": 779302,
@@ -2601,14 +2601,14 @@
     "code": 783175,
     "name": "DARKLAB CREATINE PROTEIN BAR - TRUFA AVELÃ",
     "value": 10,
-    "stock": 4
+    "stock": 3
   },
   {
     "id": 783176,
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 783879,
