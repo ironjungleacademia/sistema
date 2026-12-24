@@ -2265,7 +2265,7 @@
     "code": 768641,
     "name": "PERFUME AMBER 540 30ML",
     "value": 64,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 768643,
@@ -2370,7 +2370,7 @@
     "code": 772600,
     "name": "PERFUME MADAME 30ML",
     "value": 64,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 772767,
@@ -2545,7 +2545,7 @@
     "code": 781339,
     "name": "PERFUME HONEY 30ML",
     "value": 64,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 781340,
@@ -2601,7 +2601,7 @@
     "code": 783175,
     "name": "DARKLAB CREATINE PROTEIN BAR - TRUFA AVELÃ",
     "value": 10,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 783176,
@@ -2699,6 +2699,6 @@
     "code": 787101,
     "name": "PERFUME SOLAR QUEEN 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
   }
 ]
