@@ -2146,7 +2146,7 @@
     "code": 754660,
     "name": "OVERSIZED ALPHA - BEGE [G]",
     "value": 69.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 754661,
@@ -2587,7 +2587,7 @@
     "code": 783173,
     "name": "BARRA DE PROTEÍNA BENDÚ - COOKIES",
     "value": 12,
-    "stock": 1
+    "stock": 12
   },
   {
     "id": 783174,
@@ -2608,7 +2608,7 @@
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 1
+    "stock": 13
   },
   {
     "id": 783879,
