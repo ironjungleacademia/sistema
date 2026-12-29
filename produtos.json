@@ -2587,7 +2587,7 @@
     "code": 783173,
     "name": "BARRA DE PROTEÍNA BENDÚ - COOKIES",
     "value": 12,
-    "stock": 12
+    "stock": 11
   },
   {
     "id": 783174,
@@ -2608,7 +2608,7 @@
     "code": 783176,
     "name": "BARRA DE PROTEINA NUTRATA - MORANGO",
     "value": 9,
-    "stock": 12
+    "stock": 11
   },
   {
     "id": 783879,
@@ -2700,5 +2700,12 @@
     "name": "PERFUME SOLAR QUEEN 30ML",
     "value": 64,
     "stock": 1
+  },
+  {
+    "id": 788292,
+    "code": 788292,
+    "name": "PERFUME ZAHARA 30ML",
+    "value": 64,
+    "stock": 2
   }
 ]
