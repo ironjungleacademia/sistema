@@ -2300,7 +2300,7 @@
     "code": 768648,
     "name": "PERFUME ILLUSION 30ML",
     "value": 64,
-    "stock": 2
+    "stock": 1
   },
   {
     "id": 768649,
@@ -2562,13 +2562,6 @@
     "stock": 1
   },
   {
-    "id": 781343,
-    "code": 781343,
-    "name": "PERFUME SELVAGEM 100ML",
-    "value": 139.9,
-    "stock": 0
-  },
-  {
     "id": 781345,
     "code": 781345,
     "name": "PERFUME MISTERY 100ML",
@@ -2594,7 +2587,7 @@
     "code": 783174,
     "name": "TOP WHEY BAR - CHOC C/ AVELÃ",
     "value": 8.5,
-    "stock": 6
+    "stock": 4
   },
   {
     "id": 783175,
@@ -2622,7 +2615,7 @@
     "code": 784770,
     "name": "PERFUME EXECUTIVE 100ML",
     "value": 139.9,
-    "stock": 1
+    "stock": 0
   },
   {
     "id": 784773,
@@ -2707,5 +2700,12 @@
     "name": "PERFUME ZAHARA 30ML",
     "value": 64,
     "stock": 2
+  },
+  {
+    "id": 788656,
+    "code": 788656,
+    "name": "PERFUME SELVAGEM 100ML",
+    "value": 139.9,
+    "stock": 1
   }
 ]
